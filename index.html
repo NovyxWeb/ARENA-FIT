@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0d">
+  <title>Arena Fit Academia | Aula experimental grátis em Itabatã, Mucuri - BA</title>
+  <meta name="description" content="Treine na Arena Fit Academia no Centro de Itabatã. Musculação, funcional, Fit Dance e avaliação física todos os dias. Agende sua aula experimental grátis pelo WhatsApp.">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <style>
+    /* Identidade e estilos compartilhados */
+    :root{--orange:#ff7415;--dark:#0d0d0d;--panel:#161616;--line:#303030;--nav:70px;color-scheme:dark}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+    body{margin:0;background:var(--dark);color:#fff;font-family:Inter,Arial,sans-serif}
+    a,button{-webkit-tap-highlight-color:transparent;transition:color .22s,background .22s,transform .22s,border-color .22s,box-shadow .22s}
+    :focus-visible{outline:3px solid #ffc999;outline-offset:5px}
+    button{cursor:pointer}
+    .wrap{width:min(89%,1320px);margin-inline:auto}
+    .accent{color:var(--orange)}
+    .display{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.09;transform:skewX(-7deg);transform-origin:left bottom}
+    .eyebrow{display:flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.17em;font-weight:800;text-transform:uppercase}
+    .eyebrow::before{content:"";width:32px;height:3px;background:var(--orange)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 21px;min-height:54px;background:var(--orange);color:#090909;border:1px solid transparent;border-radius:7px;font-weight:800;font-size:.91rem;line-height:1.25;text-align:center}
+    .btn svg{width:20px;height:20px;flex:none;stroke-width:2.4}
+    .btn:hover{transform:translateY(-3px);background:#ff8c3c;box-shadow:0 6px 26px #ff74152b}
+    .btn.outline-btn{background:#1117;color:white;border-color:#ffffff99;font-weight:700}
+    .outline-btn:hover,.round:hover{background:white;color:#111;box-shadow:none;border-color:white}
+    .btn:active,.round:active{transform:scale(.97)}
+    /* Barra fixa */
+    #top{position:fixed;inset:0 0 auto;z-index:30;background:#0b0b0bf7;border-bottom:1px solid #ffffff14;backdrop-filter:blur(14px)}
+    .bar{height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:inline-flex;align-items:center;gap:7px;flex:none}
+    .brand>svg{width:49px;height:44px}
+    .brand-name{display:flex;flex-direction:column;line-height:1;font-size:19px;font-weight:900;letter-spacing:-.06em;transform:skewX(-9deg)}
+    .brand small{font-size:.4em;letter-spacing:.47em;text-align:center;margin-top:4px;padding-left:.46em;font-weight:700}
+    .signup{min-height:38px;padding:0 11px;gap:5px;font-size:.75rem;margin-left:auto}
+    .signup svg{width:16px;height:16px}
+    #toggle{width:36px;height:44px;display:grid;place-items:center}
+    #menu{display:none;position:absolute;top:100%;left:0;right:0;background:#101010;padding:10px 6% 24px;box-shadow:0 24px 32px #0006}
+    #menu.open{display:grid}
+    #menu a{position:relative;padding:15px 0;color:#eee;font-weight:600;font-size:.93rem}
+    #menu a[aria-current],#menu a:hover,footer a:hover{color:var(--orange)}
+    /* Capa e galeria manual */
+    main{padding-top:var(--nav)}
+    .hero{position:relative;isolation:isolate;overflow:hidden;background:#090909}
+    .cover,.hero::after{position:absolute;inset:0;z-index:-2}
+    .cover img{position:absolute;width:100%;height:61%;object-fit:cover;object-position:50% 18%;opacity:0;transition:opacity .65s;filter:saturate(.75) contrast(1.07)}
+    .cover img.visible-slide{opacity:1}
+    .hero::after{content:"";z-index:-1;background:linear-gradient(0deg,#090909 39%,#090909ef 48%,#09090944 76%,#09090911),linear-gradient(90deg,#0008,transparent 80%)}
+    .hero-inner{position:relative;display:flex;align-items:center;padding:clamp(175px,49vw,285px) 0 40px}
+    .place{display:flex;align-items:center;gap:8px;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 5px black}
+    .place svg{width:18px;height:18px;color:var(--orange);stroke-width:2.6}
+    h1.display{font-size:11.25vw;line-height:1.1;letter-spacing:-.012em;margin:18px 0 29px -.02em;width:fit-content;transform:none}
+    h1 span{display:block;white-space:nowrap;transform:skewX(-7deg);transform-origin:left bottom}
+    h1 span.accent{margin-top:.075em}
+    .brush{position:absolute;width:55%;height:.23em;bottom:-.19em;left:.02em;fill:currentColor}
+    .intro{color:#ddd;line-height:1.62;font-size:.96rem;max-width:32em}
+    .actions{display:flex;flex-direction:column;gap:12px;margin-top:25px}
+    .btn .wa{width:23px;height:23px}
+    .slider{position:absolute;right:0;top:20px;display:flex;align-items:center;gap:9px}
+    .meter{display:none}
+    .round{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff85;background:#09090980;color:white}
+    .round svg{width:20px}
+    /* Diferenciais */
+    .benefits{background:var(--panel);border-block:1px solid #ffffff12}
+    .feature{padding:22px 0;display:flex;align-items:center;gap:17px}
+    .feature+.feature{border-top:1px solid var(--line)}
+    .feature>svg{width:37px;height:37px;flex:none;stroke-width:1.8;color:var(--orange)}
+    .feature h3{font-size:1rem;letter-spacing:-.025em;font-weight:700;line-height:1.3}
+    .feature p{font-size:.85rem;color:#bcbcbc;margin-top:5px}
+    /* Conteúdo */
+    .section{padding:clamp(64px,7.4vw,115px) 0}
+    h2.display{font-size:clamp(2.35rem,5vw,4.9rem);margin:16px 0 36px}
+    .sport{position:relative;isolation:isolate;overflow:hidden;background:#1d1d1d;border-radius:10px;min-height:250px;aspect-ratio:1.1;display:flex;flex-direction:column;justify-content:end;padding:22px}
+    .sport img,.sport::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.68);transition:transform .55s}
+    .sport::before{content:"";z-index:-1;background:linear-gradient(transparent,#0002 30%,#000e)}
+    .sport:hover img{transform:scale(1.06)}
+    .sport h3{font-size:1.8rem;line-height:1.15}
+    .sport h3::before{content:"";display:block;width:34px;height:4px;background:var(--orange);margin-bottom:14px}
+    .sport p{font-size:.89rem;line-height:1.55;color:#ddd;margin-top:10px}
+    .plan{position:relative;display:flex;flex-direction:column;gap:24px;border:1px solid #393939;border-radius:12px;padding:32px 6%;background:#101010;transition:transform .3s,border-color .3s}
+    .plan:hover{transform:translateY(-5px);border-color:#888}
+    .plan.popular{border-color:var(--orange);background:linear-gradient(165deg,#2d1d11,#101010 53%)}
+    .tag{position:absolute;top:0;transform:translateY(-50%);background:var(--orange);color:#090909;padding:6px 13px;border-radius:5px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    .plan h3{font-size:2rem}
+    .price{font-size:clamp(1.35rem,2vw,1.8rem);font-weight:700}
+    .plan ul{display:grid;gap:14px;padding:24px 0 10px;border-top:1px solid #ffffff21;font-size:.94rem;color:#dedede}
+    .plan li{display:flex;gap:10px}
+    .plan svg{color:var(--orange);width:20px;flex:none}
+    .plan a{margin-top:auto}
+    .location h3{display:flex;gap:10px;font-weight:700;font-size:1.1rem;margin-bottom:10px}
+    .location svg{color:var(--orange)}
+    .location .btn svg{color:inherit}
+    .map{width:100%;min-height:340px;height:100%;border-radius:12px;border:1px solid #333}
+    .float-wa{position:fixed;z-index:20;bottom:19px;right:16px;border-radius:50%;width:54px;height:54px;display:grid;place-items:center;background:#21ce63;box-shadow:0 4px 20px #0005}
+    .float-wa svg{width:60%;height:60%}
+    .float-wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #21ce63;animation:pulse 2.3s ease-out infinite}
+    .float-wa:hover{transform:scale(1.08)}
+    .float-wa.oculto{visibility:hidden;pointer-events:none}
+    @keyframes pulse{from{opacity:.7;transform:scale(.95)}75%,to{opacity:0;transform:scale(1.35)}}
+    .pending{opacity:0;transform:translateY(22px)}
+    .revealing{transition:opacity .55s,transform .55s}
+    @media(max-width:385px){
+      .bar{gap:5px}.brand>svg{width:36px}.brand-name{font-size:16px}.signup{padding:0 8px}.signup svg{display:none}
+      .actions .btn{padding-inline:8px;font-size:.82rem}
+    }
+    @media(min-width:640px){
+      .actions{flex-direction:row;gap:16px}
+      .hero-inner{padding:230px 0 60px}
+      h1.display{font-size:min(8.5vw,70px)}
+      .cover img{height:88%;object-position:50% 12%}
+      .hero::after{background:linear-gradient(0deg,#090909 13%,transparent 88%),linear-gradient(90deg,#080808ed,transparent)}
+      .sport{aspect-ratio:.8}
+      .feature{padding:16px}
+      .benefits .wrap{padding-block:18px}
+      .feature+.feature{border:0}
+      .signup{padding:0 20px;min-height:44px;font-size:.9rem;gap:10px}
+      .brand>svg{width:61px;height:52px}.brand-name{font-size:24px}
+    }
+    @media(min-width:900px){
+      :root{--nav:82px}
+      #toggle{display:none}
+      #menu,#menu.open{display:flex;position:static;gap:clamp(19px,2.7vw,44px);box-shadow:none;background:none;padding:0}
+      #menu a{font-size:clamp(.83rem,1.05vw,1rem);font-weight:500}
+      #menu a[aria-current]::after{content:"";position:absolute;bottom:5px;left:0;right:0;height:2px;background:var(--orange)}
+      .signup{margin:0}.signup svg{width:19px;height:19px}
+      .hero-inner{padding:clamp(58px,5vw,80px) 0;min-height:clamp(590px,calc(100svh - 235px),810px)}
+      .cover img{height:100%;width:84%;max-width:none;left:34%;object-position:45% 22%}
+      .hero::after{background:linear-gradient(90deg,#090909 8%,#090909 34%,#090909db 43%,#09090930 65%,transparent 85%),linear-gradient(0deg,#090909ed,transparent 29%,transparent 83%,#09090944)}
+      .place{font-size:.81rem;gap:9px}.place svg{width:20px;height:20px}
+      h1.display{font-size:clamp(54px,6vw,89px);margin:22px 0 38px}
+      .intro{font-size:clamp(1rem,1.26vw,1.18rem);max-width:31em}
+      .actions{margin-top:32px}
+      .actions .btn{min-height:58px;padding-inline:clamp(17px,1.8vw,30px);font-size:clamp(.9rem,1.08vw,1rem)}
+      .slider{top:auto;bottom:41px;gap:12px}
+      .round{width:44px;height:44px;background:#12121255}
+      .meter{display:flex;align-items:center;gap:14px;margin-right:12px;font-size:.83rem;font-weight:700;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+      .track{height:2px;width:92px;background:#ffffff50}
+      #progress{display:block;width:33.333%;height:100%;background:var(--orange);transition:width .4s}
+      .float-wa{bottom:24px;right:16px;width:56px;height:56px}
+    }
+    @media(min-width:1024px){
+      .benefits .wrap{padding-block:clamp(34px,3vw,50px);display:flex;justify-content:space-between;padding-right:max(0px,92px - 5.5vw)}
+      .feature{padding:4px 1.65vw;gap:clamp(12px,1.2vw,21px);max-width:30%}
+      .feature:first-child{padding-left:0}.feature:last-child{padding-right:0}
+      .feature+.feature{border-left:1px solid #ffffff26}
+      .feature>svg{width:clamp(32px,3vw,46px);height:auto}
+      .feature h3{font-size:clamp(.9rem,1.15vw,1.12rem)}
+      .feature p{font-size:clamp(.8rem,.99vw,.96rem)}
+      .sport{aspect-ratio:.74}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}
+    }
+  </style>
+</head>
+<body>
+  <!-- Símbolos reutilizados no cabeçalho, rodapé e botões -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 90 68">
+      <path fill="currentColor" d="M45 1 70 51V64H63L45 26 39 38H27ZM26 53H38L32 64H20Z"/>
+      <path fill="var(--orange)" d="M19 41h30l5 9H19Z"/>
+      <path stroke="var(--orange)" stroke-width="6" d="M4 40v10m8-18v26m8-31v36"/>
+      <path stroke="currentColor" stroke-width="6" d="M86 40v10m-8-18v26m-8-31v37"/>
+    </symbol>
+    <symbol id="whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" fill-rule="evenodd" d="M12 1A10.93 10.93 0 0 0 2.54 17.4L1 23l5.75-1.5A10.96 10.96 0 1 0 12 1Zm0 2A8.96 8.96 0 1 1 7.4 19.65l-.36-.22-3.24.85.87-3.14-.24-.38A8.94 8.94 0 0 1 12 3Zm-3.7 4c-.25 0-.57.09-.82.37-.28.31-1.07 1.05-1.07 2.55s1.1 2.96 1.25 3.17c.16.2 2.16 3.3 5.23 4.62 2.56 1.08 3.08.8 3.64.76.57-.05 1.82-.74 2.09-1.46.25-.71.25-1.33.18-1.46-.08-.12-.29-.2-.59-.36l-2.15-1.04c-.28-.11-.49-.16-.69.15l-.97 1.2c-.18.2-.37.23-.68.08-.3-.16-1.29-.48-2.45-1.52-.92-.82-1.53-1.83-1.72-2.14-.17-.31 0-.48.14-.63.14-.14.31-.36.46-.54.16-.18.2-.31.31-.52.1-.2.05-.38-.03-.54L9.42 7.5C9.18 6.93 8.93 7 8.75 7Z"/>
+    </symbol>
+  </svg>
+  <a class="sr-only focus:not-sr-only focus:fixed focus:z-50 bg-black p-3" href="#inicio">Pular para o conteúdo</a>
+  <header id="top">
+    <div class="wrap bar">
+      <a class="brand" href="#inicio" aria-label="Arena Fit Academia, início">
+        <svg aria-hidden="true"><use href="#mark"/></svg>
+        <span class="brand-name"><span>ARENA <span class="accent">FIT</span></span><small>ACADEMIA</small></span>
+      </a>
+      <nav id="menu" aria-label="Principal">
+        <a href="#inicio" aria-current="location">Início</a>
+        <a href="#modalidades">Modalidades</a>
+        <a href="#planos">Planos</a>
+        <a href="#estrutura">Estrutura</a>
+        <a href="#localizacao">Localização</a>
+      </nav>
+      <a class="btn signup" data-wa href="https://wa.me/5573998156534">Matricule-se <i data-lucide="arrow-up-right"></i></a>
+      <button id="toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><i data-lucide="menu"></i></button>
+    </div>
+  </header>
+  <main>
+    <!-- Fotos ilustrativas do Unsplash. A galeria muda somente por ação do visitante. -->
+    <section class="hero" id="inicio" aria-labelledby="headline">
+      <div class="cover" aria-hidden="true">
+        <img class="visible-slide" fetchpriority="high" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" srcset="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&amp;fit=crop&amp;w=800&amp;q=85 800w, https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&amp;fit=crop&amp;w=1920&amp;q=85 1920w" sizes="100vw" alt="">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1532384748853-8f54a8f476e2?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" srcset="https://images.unsplash.com/photo-1532384748853-8f54a8f476e2?auto=format&amp;fit=crop&amp;w=800&amp;q=85 800w, https://images.unsplash.com/photo-1532384748853-8f54a8f476e2?auto=format&amp;fit=crop&amp;w=1920&amp;q=85 1920w" sizes="100vw" alt="">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" srcset="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=800&amp;q=85 800w, https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=1920&amp;q=85 1920w" sizes="100vw" alt="">
+      </div>
+      <div class="wrap hero-inner">
+        <div>
+          <div class="place"><i data-lucide="map-pin"></i> Itabatã, Mucuri - BA</div>
+          <h1 class="display" id="headline">
+            <span>Transforme seu</span>
+            <span>corpo e sua rotina</span>
+            <span class="accent">em Itabatã<svg class="brush" aria-hidden="true" viewBox="0 0 420 23" preserveAspectRatio="none">
+              <path d="M0 16Q145 -3 392 4L385 6 420 9Q292 8 205 14L236 11 45 22 64 19 3 22 13 19Z"/>
+              <path d="M70 22Q211 10 355 11L283 14 296 14Z"/>
+            </svg></span>
+          </h1>
+          <p class="intro">Estrutura completa, acompanhamento profissional e horários flexíveis. Treine todos os dias, inclusive aos domingos.</p>
+          <div class="actions">
+            <a class="btn" data-wa href="https://wa.me/5573998156534"><svg class="wa" aria-hidden="true"><use href="#whatsapp"/></svg>Agendar Aula Experimental Grátis</a>
+            <a class="btn outline-btn" href="#planos">Conhecer Planos <i data-lucide="chevron-down"></i></a>
+          </div>
+        </div>
+        <div class="slider" role="group" aria-label="Fotos de treino">
+          <div class="meter" aria-hidden="true"><span id="current">01</span><span class="track"><span id="progress"></span></span><span class="text-neutral-400">03</span></div>
+          <button class="round" type="button" aria-label="Foto anterior" data-step="-1"><i data-lucide="arrow-left"></i></button>
+          <button class="round" type="button" aria-label="Próxima foto" data-step="1"><i data-lucide="arrow-right"></i></button>
+          <span id="slide-note" class="sr-only" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" id="estrutura" aria-label="Estrutura e diferenciais">
+      <div class="wrap grid sm:grid-cols-2">
+        <article class="feature">
+          <i data-lucide="clock-3"></i>
+          <div><h3>De domingo a domingo</h3><p>05h às 22h durante a semana</p></div>
+        </article>
+        <article class="feature">
+          <i data-lucide="dumbbell"></i>
+          <div><h3>Equipamentos modernos</h3><p>Para diferentes tipos de treino</p></div>
+        </article>
+        <article class="feature">
+          <i data-lucide="users-round"></i>
+          <div><h3>Acompanhamento profissional</h3><p>Orientação em cada exercício</p></div>
+        </article>
+        <article class="feature">
+          <i data-lucide="map-pin"></i>
+          <div><h3>Localização central</h3><p>No coração de Itabatã</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="modalidades" data-reveal>
+      <p class="eyebrow">Modalidades</p>
+      <h2 class="display">Encontre seu <span class="accent">treino</span></h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="sport">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="">
+          <h3 class="display">Musculação</h3>
+          <p>Ganhe força com pesos livres e aparelhos.</p>
+        </article>
+        <article class="sport">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="">
+          <h3 class="display">Treinamento funcional</h3>
+          <p>Trabalhe equilíbrio, resistência e agilidade.</p>
+        </article>
+        <article class="sport">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="">
+          <h3 class="display">Fit Dance / Aulas coletivas</h3>
+          <p>Treine em grupo no ritmo da música.</p>
+        </article>
+        <article class="sport">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="">
+          <h3 class="display">Avaliação física</h3>
+          <p>Conheça seu ponto de partida e acompanhe sua evolução.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="planos" class="section bg-[#161616]">
+      <div class="wrap" data-reveal>
+        <p class="eyebrow">Planos</p>
+        <h2 class="display">Escolha seu <span class="accent">plano</span></h2>
+        <!-- Preencha os três preços e confirme os benefícios com a academia antes de publicar. -->
+        <div class="grid gap-7 md:grid-cols-3 pt-3">
+          <article class="plan">
+            <h3 class="display">Mensal</h3>
+            <p class="price">[R$ XX,XX/mês]</p>
+            <ul>
+              <li><i data-lucide="check"></i>1 mês de treino</li>
+              <li><i data-lucide="check"></i>Acesso de domingo a domingo</li>
+              <li><i data-lucide="check"></i>Equipamentos de musculação</li>
+              <li><i data-lucide="check"></i>Orientação profissional</li>
+            </ul>
+            <a class="btn outline-btn" data-wa="Mensal" href="https://wa.me/5573998156534" aria-label="Quero este plano, Mensal">Quero este plano</a>
+          </article>
+          <article class="plan popular">
+            <span class="tag">Mais escolhido</span>
+            <h3 class="display">Trimestral</h3>
+            <p class="price">[R$ XX,XX/mês]</p>
+            <ul>
+              <li><i data-lucide="check"></i>3 meses de treino</li>
+              <li><i data-lucide="check"></i>Acesso de domingo a domingo</li>
+              <li><i data-lucide="check"></i>Equipamentos de musculação</li>
+              <li><i data-lucide="check"></i>Orientação profissional</li>
+            </ul>
+            <a class="btn" data-wa="Trimestral" href="https://wa.me/5573998156534" aria-label="Quero este plano, Trimestral">Quero este plano</a>
+          </article>
+          <article class="plan">
+            <h3 class="display">Anual</h3>
+            <p class="price">[R$ XX,XX/mês]</p>
+            <ul>
+              <li><i data-lucide="check"></i>12 meses de treino</li>
+              <li><i data-lucide="check"></i>Acesso de domingo a domingo</li>
+              <li><i data-lucide="check"></i>Equipamentos de musculação</li>
+              <li><i data-lucide="check"></i>Orientação profissional</li>
+            </ul>
+            <a class="btn outline-btn" data-wa="Anual" href="https://wa.me/5573998156534" aria-label="Quero este plano, Anual">Quero este plano</a>
+          </article>
+        </div>
+        <p class="mt-7 text-neutral-300 text-sm text-center">Consulte os valores e as modalidades incluídas pelo WhatsApp.</p>
+      </div>
+    </section>
+
+    <section id="localizacao" class="section location wrap grid lg:grid-cols-2 gap-10" data-reveal>
+      <div>
+        <p class="eyebrow">Localização e horários</p>
+        <h2 class="display">Venha <span class="accent">treinar</span></h2>
+        <h3><i data-lucide="map-pin"></i>Arena Fit Academia</h3>
+        <address class="not-italic text-neutral-300 leading-7 max-w-md">Rua da Matriz, nº 75 – Centro, Ed. Isadora (1º Piso), Itabatã, Mucuri - BA</address>
+        <h3 class="mt-8"><i data-lucide="clock-3"></i>Horário de funcionamento</h3>
+        <dl class="max-w-sm text-neutral-300 mb-8">
+          <div class="flex justify-between gap-2 border-b border-neutral-800 py-3"><dt>Segunda a Sexta</dt><dd class="text-white font-semibold">05h às 22h</dd></div>
+          <div class="flex justify-between gap-2 py-3"><dt>Sábado e Domingo</dt><dd class="text-white font-semibold">07h às 11h</dd></div>
+        </dl>
+        <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+da+Matriz+75+Centro+Itabat%C3%A3+Mucuri+BA">Abrir no Google Maps <i data-lucide="arrow-up-right"></i></a>
+      </div>
+      <iframe class="map" loading="lazy" title="Mapa do Centro de Itabatã, Mucuri - BA" src="https://www.google.com/maps?q=Centro%2C+Itabat%C3%A3%2C+Mucuri%2C+BA&amp;z=16&amp;output=embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </section>
+  </main>
+
+  <footer class="border-t border-neutral-800 bg-[#101010]">
+    <div class="wrap py-12 flex flex-wrap gap-10 items-center justify-between">
+      <a class="brand" href="#inicio" aria-label="Arena Fit Academia, início">
+        <svg aria-hidden="true"><use href="#mark"/></svg>
+        <span class="brand-name"><span>ARENA <span class="accent">FIT</span></span><small>ACADEMIA</small></span>
+      </a>
+      <nav aria-label="Links rápidos" class="flex flex-wrap gap-5 text-sm text-neutral-300">
+        <a href="#inicio">Início</a><a href="#modalidades">Modalidades</a><a href="#planos">Planos</a><a href="#estrutura">Estrutura</a><a href="#localizacao">Localização</a>
+      </nav>
+      <div class="grid gap-4 text-sm">
+        <a class="flex items-center gap-3" href="https://www.instagram.com/arenafitacademiaita/" target="_blank" rel="noopener noreferrer"><i class="accent" data-lucide="instagram"></i>@arenafitacademiaita</a>
+        <a class="flex items-center gap-3" data-wa href="https://wa.me/5573998156534"><svg class="w-6 h-6 accent" aria-hidden="true"><use href="#whatsapp"/></svg>(73) 9 9815-6534</a>
+      </div>
+    </div>
+    <p class="wrap border-t border-neutral-800 pt-6 pb-24 sm:pb-8 text-neutral-400 text-sm">© <span id="year"></span> Arena Fit Academia. Todos os direitos reservados.</p>
+  </footer>
+  <a class="float-wa" data-wa href="https://wa.me/5573998156534" aria-label="Falar com a Arena Fit pelo WhatsApp"><svg aria-hidden="true"><use href="#whatsapp"/></svg></a>
+
+  <script>
+    // Contato centralizado. O valor de data-wa identifica o plano.
+    const mensagem = 'Olá! Vim pelo site e gostaria de saber mais sobre os planos e agendar uma aula experimental.';
+    document.querySelectorAll('[data-wa]').forEach(link => {
+      const plano = link.dataset.wa;
+      const texto = plano ? `Olá! Vim pelo site e tenho interesse no plano ${plano}. Gostaria de saber mais e agendar uma aula experimental.` : mensagem;
+      link.href = 'https://wa.me/5573998156534?text=' + encodeURIComponent(texto);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    });
+    document.querySelector('#year').textContent = new Date().getFullYear();
+
+    // Menu móvel e indicação da seção atual
+    const menu = document.querySelector('#menu');
+    const toggle = document.querySelector('#toggle');
+    const header = document.querySelector('#top');
+    function mudarMenu(aberto) {
+      menu.classList.toggle('open', aberto);
+      toggle.setAttribute('aria-expanded', String(aberto));
+      toggle.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+      toggle.innerHTML = aberto ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
+      desenharIcones();
+    }
+    function desenharIcones() {
+      if (window.lucide) lucide.createIcons({attrs: {'aria-hidden': 'true'}});
+      else toggle.textContent = menu.classList.contains('open') ? '✕' : '☰';
+    }
+    window.addEventListener('DOMContentLoaded', desenharIcones);
+    toggle.addEventListener('click', () => mudarMenu(!menu.classList.contains('open')));
+    document.addEventListener('click', e => {
+      if (menu.classList.contains('open') && !toggle.contains(e.target)) mudarMenu(false);
+    }, true);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) {
+        mudarMenu(false);
+        toggle.focus();
+      }
+    });
+    matchMedia('(min-width:900px)').addEventListener('change', () => mudarMenu(false));
+    const sections = [...document.querySelectorAll('main > section[id]')];
+    const flutuante = document.querySelector('.float-wa');
+    const botoes = [...document.querySelectorAll('main .btn, .slider')];
+    function marcarSecao() {
+      // Evita que o atalho cubra outro botão em telas pequenas.
+      const area = flutuante.getBoundingClientRect();
+      const sobreposto = botoes.some(botao => {
+        const r = botao.getBoundingClientRect();
+        return r.right > area.left && r.bottom > area.top && r.top < area.bottom;
+      });
+      flutuante.classList.toggle('oculto', sobreposto);
+      const atual = sections.filter(s => s.getBoundingClientRect().top <= header.offsetHeight + 30).pop() || sections[0];
+      for (const link of menu.querySelectorAll('a')) {
+        if (link.hash === '#' + atual.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('scroll', marcarSecao, {passive:true});
+    window.addEventListener('resize', marcarSecao);
+    window.addEventListener('load', marcarSecao);
+    document.fonts.ready.then(marcarSecao);
+    marcarSecao();
+
+    // Controles da capa
+    const fotos = document.querySelectorAll('.cover img');
+    const descricoes = ['Treino com barra', 'Treino com halter', 'Área de musculação'];
+    let indice = 0;
+    document.querySelectorAll('[data-step]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fotos[indice].classList.remove('visible-slide');
+        indice = (indice + Number(btn.dataset.step) + fotos.length) % fotos.length;
+        fotos[indice].classList.add('visible-slide');
+        document.querySelector('#current').textContent = String(indice + 1).padStart(2, '0');
+        document.querySelector('#progress').style.width = (indice + 1) * 100 / fotos.length + '%';
+        document.querySelector('#slide-note').textContent = `Foto ${indice + 1} de ${fotos.length}. ${descricoes[indice]}`;
+      });
+    });
+
+    // Revelação progressiva, respeitando a preferência por menos movimento
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('revealing');
+          entry.target.classList.remove('pending');
+          observer.unobserve(entry.target);
+        }
+      }, {rootMargin:'0px 0px 45px'});
+      document.querySelectorAll('[data-reveal]').forEach(el => {
+        if (el.getBoundingClientRect().top > innerHeight) el.classList.add('pending');
+        observer.observe(el);
+      });
+    }
+  </script>
+</body>
+</html>
